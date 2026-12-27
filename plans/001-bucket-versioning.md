@@ -16,4 +16,4 @@ Run the existing Terraform test for `modules/s3-bucket` and confirm the new asse
 The versioning resource must reference the existing bucket so Terraform orders its creation correctly.
 
 ## Status
-DRAFT
+APPROVED
