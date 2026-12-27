@@ -7,15 +7,15 @@ I built this as hands-on practice for the GH-600 (GitHub Certified: Agentic AI D
 ## How it works
 
 ```mermaid
-flowchart LR
-    A[Request] --> B[Planner writes a plan]
+flowchart TD
+    A[Request] --> B[Planner<br/>writes a plan]
     B --> C{I review it}
     C -->|Needs changes| B
-    C -->|APPROVED| D[Implementer changes the code]
+    C -->|APPROVED| D[Implementer<br/>changes code]
     D --> E[Pull request]
     E --> F{plan-gate check}
     F -->|Fail| G[Merge blocked]
-    F -->|Pass| H[I review and merge]
+    F -->|Pass| H[I review<br/>and merge]
 ```
 
 | Part | What it does |
