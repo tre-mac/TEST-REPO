@@ -1,0 +1,6 @@
+# downloaded providers, which are very large
+.terraform/
+# state files, which can contain secrets
+*.tfstate*
+# variable files, which often hold private values
+*.tfvars
