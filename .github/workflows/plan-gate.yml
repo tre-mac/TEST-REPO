@@ -1,0 +1,21 @@
+name: Plan gate                  # the name shown in the Actions tab
+
+on: pull_request                 # run when a PR is opened or updated
+
+permissions:
+  contents: read                 # can read the code but not change it
+
+jobs:
+  plan-gate:                     # the check's name on the PR
+    runs-on: ubuntu-latest       # a temporary Linux machine from GitHub
+    steps:
+      - uses: actions/checkout@v7            # download your repo
+        with:
+          fetch-depth: 0                     # get full history, to compare with main
+      - name: Check for an approved plan
+        run: bash scripts/check-plan.sh
+      - uses: hashicorp/setup-terraform@v4   # install Terraform
+      - name: Test the module
+        run: |                               # | means several commands follow
+          terraform -chdir=modules/s3-bucket init
+          terraform -chdir=modules/s3-bucket test
