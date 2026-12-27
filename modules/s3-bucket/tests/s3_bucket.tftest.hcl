@@ -26,3 +26,12 @@ run "blocks_public_access" {         # test 2
     error_message = "All four public access settings should be true."  # shown if any is false
   }
 }
+
+run "enables_bucket_versioning" {
+  command = plan
+
+  assert {
+    condition     = aws_s3_bucket_versioning.this.versioning_configuration[0].status == "Enabled"
+    error_message = "S3 bucket versioning should be enabled."
+  }
+}
